@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html>
+	<head>
+		<meta charset="utf-8">
+		<title>给顾家熙的礼物</title>
+		<link rel="icon" href="zhifar.ico" type="zhifar.ico">
+		<style>
+			body{margin:0;overflow:hidden;background:#ffffff;text-align:center;padding-top:50px;}
+			canvas{position:fixed;top:0;left:0;z-index:-1;}
+		</style>
+	</head>
+	<body>
+		<p style="font-size: 50px"><b>🎂生日快乐,顾家熙🎂</b></p>
+		<audio id="birthdayMusic" src="birthday.mp3" loop></audio>
+		<p><button class="tip" onclick="playMusicOnce()">点击播放音乐</button></p>
+		<canvas id="c"></canvas>
+		<script>
+			const music = document.getElementById('birthdayMusic');
+		    let isPlayed = false; // 标记是否已经播放过
+		    function playMusicOnce()
+			{
+		        if (!isPlayed)
+				{
+		            music.play();
+		            music.volume = 0.4;
+		            document.querySelector('.tip').innerText = "🎶 生日歌播放中～";
+		            isPlayed = true;
+		        }
+		    }
+			const c=document.getElementById('c'),ctx=c.getContext('2d');
+			c.width=innerWidth;c.height=innerHeight;
+			let ps=[],cs=['#e91e63','#ff9800','#4caf50','#2196f3','#9c27b0'];
+			const createP=()=>({x:Math.random()*c.width,y:Math.random()*-c.height,
+			size:Math.random()*8+2,speed:Math.random()*3+1,color:cs[~~(Math.random()*cs.length)],
+			angle:Math.random()*Math.PI/4});
+			for(let i=0;i<50;i++)ps.push(createP());
+			function draw(){
+			    if(!ctx) return;
+		        ctx.clearRect(0,0,c.width,c.height);
+			    const cakeImg = new Image();
+			    cakeImg.src = 'zhifar.png'; // 👉 改成你的图片相对路径
+			    const shake = Math.sin(Date.now()/500)*5; // 保留轻微晃动，更生动
+			    ctx.drawImage(cakeImg, c.width/2 - cakeImg.width/2 + shake, c.height/2 - cakeImg.height/2);
+			    ps.forEach((p,i)=>{
+			    ctx.save();ctx.translate(p.x,p.y);ctx.rotate(p.angle);
+			    ctx.fillStyle = p.color;ctx.fillRect(0,0,p.size,p.size*5);ctx.restore();
+			    p.y+=p.speed;if(p.y>c.height)ps[i]=createP();
+			});
+			  requestAnimationFrame(draw);
+			}
+			addEventListener('resize',()=>{c.width=innerWidth;c.height=innerHeight});
+			draw();
+		</script>
+	</body>
+</html>
